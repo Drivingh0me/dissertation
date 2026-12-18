@@ -1,0 +1,291 @@
+% SMU Moody School Summer 2026 Dissertation/Thesis LaTeX Template
+% Based on the structure of the previous Dedman template, updated to match
+% the Revised Dissertation Template Sum 2026 Word document and margin notes.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sty/smu_moody_thesis}[2026/06/02 SMU Moody dissertation/thesis formatting]
+
+\RequirePackage[letterpaper,margin=1in,includehead=false,includefoot=false]{geometry}
+\RequirePackage{setspace}
+\RequirePackage{graphicx}
+\RequirePackage{caption}
+\RequirePackage{tocloft}
+\RequirePackage{etoolbox}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{array}
+\RequirePackage[table]{xcolor}
+\RequirePackage{ifthen}
+\RequirePackage{lscape}
+\RequirePackage{float}
+\RequirePackage{indentfirst}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \IfFileExists{newtxtext.sty}{\RequirePackage{newtxtext}\RequirePackage{newtxmath}}{\RequirePackage{mathptmx}}
+\else
+  \RequirePackage{fontspec}
+  \setmainfont{Times New Roman}
+\fi
+
+% Basic document-wide appearance
+\doublespacing
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+% Vertical gap after page titles/headings. Body text remains double-spaced;
+% the page title-to-first-paragraph gap is set to approximately triple spacing.
+\newcommand{\SMUHeadingAfterSkip}{2\baselineskip}
+% Pull chapter/page headings up so the heading starts at the 1-inch top margin.
+\newcommand{\SMUOneInchTopPage}{\vspace*{-0.67in}}
+\raggedbottom
+\pagestyle{plain}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\captionsetup{singlelinecheck=off,justification=raggedright,labelsep=space,font=normalsize}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+
+% Metadata variables
+\newcommand{\SMUThesisTitleLineOne}{Dissertation/Thesis Title Line \#1}
+\newcommand{\SMUThesisTitleLineTwo}{Dissertation/Thesis Title Line \#2}
+\newcommand{\SMUThesisTitleLineThree}{Dissertation/Thesis Title Line \#3}
+\newcommand{\SMUAuthorName}{Author Name}
+\newcommand{\SMUThesisType}{Thesis/Dissertation}
+\newcommand{\SMUSchoolCollege}{School/College}
+\newcommand{\SMUDegree}{Doctor of Philosophy/Master of Science/etc.}
+\newcommand{\SMUField}{Field}
+\newcommand{\SMUConferralDate}{Conferral Date}
+\newcommand{\SMUCopyrightYear}{2025}
+\newcommand{\SMUCopyrightName}{Buffy Summers}
+\newcommand{\SMUPriorDegreeOne}{Prior Degree \#1}
+\newcommand{\SMUPriorDegreeTwo}{Prior Degree \#2}
+\newcommand{\SMUAbstractTitle}{Title of Thesis/Dissertation}
+
+\newcommand{\thesistitle}[3]{\renewcommand{\SMUThesisTitleLineOne}{#1}\renewcommand{\SMUThesisTitleLineTwo}{#2}\renewcommand{\SMUThesisTitleLineThree}{#3}}
+\newcommand{\authorname}[1]{\renewcommand{\SMUAuthorName}{#1}}
+\newcommand{\thesistype}[1]{\renewcommand{\SMUThesisType}{#1}}
+\newcommand{\schoolcollege}[1]{\renewcommand{\SMUSchoolCollege}{#1}}
+\newcommand{\degreesought}[1]{\renewcommand{\SMUDegree}{#1}}
+\newcommand{\fieldofstudy}[1]{\renewcommand{\SMUField}{#1}}
+\newcommand{\conferraldate}[1]{\renewcommand{\SMUConferralDate}{#1}}
+\newcommand{\copyrightyear}[1]{\renewcommand{\SMUCopyrightYear}{#1}}
+\newcommand{\copyrightname}[1]{\renewcommand{\SMUCopyrightName}{#1}}
+\newcommand{\priordegrees}[2]{\renewcommand{\SMUPriorDegreeOne}{#1}\renewcommand{\SMUPriorDegreeTwo}{#2}}
+\newcommand{\abstracttitle}[1]{\renewcommand{\SMUAbstractTitle}{#1}}
+
+% Committee storage. Keep the sample simple and easy for students to edit.
+\newcommand{\SMUCommitteeA}{Committee Chair, Ph.D.}
+\newcommand{\SMUCommitteeB}{Committee member, Ph.D.}
+\newcommand{\SMUCommitteeC}{Committee member, Ph.D.}
+\newcommand{\SMUCommitteeD}{Committee member, Ph.D.}
+\newcommand{\SMUCommitteeE}{}
+\newcommand{\committee}[5]{\renewcommand{\SMUCommitteeA}{#1}\renewcommand{\SMUCommitteeB}{#2}\renewcommand{\SMUCommitteeC}{#3}\renewcommand{\SMUCommitteeD}{#4}\renewcommand{\SMUCommitteeE}{#5}}
+
+% Title/approval page: 1-inch top margin, counted but not numbered.
+\newcommand{\SMUTitlePage}{%
+  \clearpage
+  \thispagestyle{empty}%
+  \newgeometry{margin=1in}%
+  \begin{center}
+    % Title, "by", and author block: double-spaced.
+    \doublespacing
+    \SMUThesisTitleLineOne\\
+    \SMUThesisTitleLineTwo\\
+    % \SMUThesisTitleLineThree\\ % Uncomment to add third line.
+    by\\
+    \SMUAuthorName\\[2\baselineskip]
+    % Author to presentation statement: triple-spacing-style gap.
+    A \SMUThesisType\ Presented to the Moody School of Graduate and Advanced Studies\\
+    and the \SMUSchoolCollege\\
+    Southern Methodist University\\
+    in partial fulfillment of the requirements for the degree of\\
+    \SMUDegree\\
+    in\\
+    \SMUField\\[1.2\baselineskip]
+    % Field to conferral date: triple-spacing-style gap.
+    \SMUConferralDate\\[1.2\baselineskip]
+    % Conferral date to approval block: triple-spacing-style gap.
+    Approved:\\[0.5\baselineskip]
+    \SMUCommitteeA\\[0.5\baselineskip]
+    \SMUCommitteeB\\[0.5\baselineskip]
+    \SMUCommitteeC\\[0.5\baselineskip]
+    \SMUCommitteeD%
+    \ifthenelse{\equal{\SMUCommitteeE}{}}{}{\\[0.5\baselineskip]\SMUCommitteeE}%
+  \end{center}
+  \clearpage
+}
+
+% Copyright page: 2-inch top margin, counted but not numbered.
+\newcommand{\SMUCopyrightPage}{%
+  \thispagestyle{empty}%
+  \newgeometry{margin=1in,top=2in}%
+  \begin{center}
+    \doublespacing
+    Copyright (\SMUCopyrightYear)\\
+    \SMUCopyrightName\\
+    All Rights Reserved
+  \end{center}
+  \clearpage
+  \restoregeometry
+}
+
+% Optional numbered blank page, used to mirror the Summer 2026 Word template.
+\newcommand{\SMUNumberedBlankPage}{%
+  \null\clearpage
+}
+
+\newcommand{\SMUDedication}[1]{%
+  \clearpage
+  \thispagestyle{empty}%
+  \newgeometry{margin=1in,top=2in}%
+  \begin{center}#1\end{center}%
+  \clearpage
+  \restoregeometry
+}
+
+% Front-matter environments
+\newenvironment{SMUAcknowledgments}{%
+  \clearpage
+  \thispagestyle{plain}
+  \chapter*{ACKNOWLEDGMENTS}%
+}{\clearpage}
+
+\newenvironment{SMUAbstract}{%
+  \clearpage
+  \thispagestyle{plain}
+  \chapter*{ABSTRACT}%
+  \begin{center}\doublespacing
+    \SMUAbstractTitle\\
+    By \SMUAuthorName\\
+    \SMUPriorDegreeOne\\
+    \SMUPriorDegreeTwo
+  \end{center}\vspace{0.5\baselineskip}
+}{\clearpage}
+
+% Chapter/section headings to match the Word template.
+\titleformat{\chapter}[display]
+  {\normalfont\normalsize\centering}
+  {\MakeUppercase{\chaptername}\ \thechapter}
+  {0pt}
+  {\SMUOneInchTopPage\normalsize}
+\titlespacing*{\chapter}{0pt}{0pt}{\SMUHeadingAfterSkip}
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\normalsize\centering}
+  {}
+  {0pt}
+  {\SMUOneInchTopPage\normalsize\MakeUppercase}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{\SMUHeadingAfterSkip}
+\titleformat{\section}{\normalfont\normalsize}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{\baselineskip}{0pt}
+\titleformat{\subsection}{\normalfont\normalsize}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{\baselineskip}{0pt}
+
+% TOC / LOF / LOT styling: uppercase headings, dotted leaders, no extra headers.
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{0pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftsecindent}{0.35in}
+\setlength{\cftsecnumwidth}{0.45in}
+\setlength{\cftsubsecindent}{0.25in}
+\setlength{\cftfignumwidth}{0.65in}
+\setlength{\cfttabnumwidth}{0.65in}
+\renewcommand{\cftfigpresnum}{Figure~}
+\renewcommand{\cfttabpresnum}{Table~}
+\renewcommand{\cftfigaftersnum}{\quad}
+\renewcommand{\cfttabaftersnum}{\quad}
+\setlength{\cftfigindent}{0pt}
+\setlength{\cfttabindent}{0pt}
+
+\newcommand{\SMUTableOfContents}{%
+  \clearpage
+  \chapter*{TABLE OF CONTENTS}%
+  \@starttoc{toc}%
+  \clearpage
+}
+\newcommand{\SMUListOfFigures}{%
+  \clearpage
+  \chapter*{LIST OF FIGURES}%
+  \addcontentsline{toc}{chapter}{LIST OF FIGURES}%
+  \@starttoc{lof}%
+  \clearpage
+}
+\newcommand{\SMUListOfTables}{%
+  \clearpage
+  \chapter*{LIST OF TABLES}%
+  \addcontentsline{toc}{chapter}{LIST OF TABLES}%
+  \@starttoc{lot}%
+  \clearpage
+}
+
+%------------------------------------------------------------------------------
+\newcommand{\SMUListOfSchemes}{% Schemes.
+  \clearpage
+  \chapter*{LIST OF SCHEMES}%
+  \addcontentsline{toc}{chapter}{LIST OF SCHEMES}%
+  \@starttoc{los}%
+  \clearpage
+}
+
+\newcommand{\SMUListOfPublications}{% Publications.
+  \clearpage
+  \chapter*{LIST OF PUBLICATIONS}%
+  \addcontentsline{toc}{chapter}{LIST OF PUBLICATIONS}%
+  \@starttoc{lot}%
+  \clearpage
+}
+
+\newcommand{\SMUListOfAcronymns}{% Acronymns
+  \clearpage
+  \chapter*{LIST OF ACRONYMNS}%
+  \addcontentsline{toc}{chapter}{LIST OF ACRONYMNS}%
+  \@starttoc{lot}%
+  \clearpage
+}
+%------------------------------------------------------------------------------
+
+% Front matter and main matter helpers.
+\newcommand{\SMUFrontMatter}{%
+  \pagenumbering{roman}%
+  \setcounter{page}{1}%
+}
+\newcommand{\SMUMainMatter}{%
+  \clearpage
+  \pagenumbering{arabic}%
+  \setcounter{page}{1}%
+  \doublespacing
+}
+
+% Numbered chapter heading and TOC entry matching the Word template.
+% Use this instead of \chapter for main chapters. Example: \SMUChapter
+\newcommand{\SMUChapter}{%
+  \clearpage
+  \refstepcounter{chapter}%
+  \setcounter{section}{0}%
+  \setcounter{figure}{0}%
+  \setcounter{table}{0}%
+  \phantomsection
+  \chapter*{CHAPTER \thechapter}%
+  \addcontentsline{toc}{chapter}{CHAPTER \thechapter}%
+}
+\newcommand{\SMUAppendix}[1]{%
+  \clearpage
+  \phantomsection
+  \chapter*{APPENDIX #1}%
+  \addcontentsline{toc}{chapter}{APPENDIX #1}%
+}
+\newcommand{\SMUBibliographyHeading}{%
+  \clearpage
+  \phantomsection
+  \chapter*{BIBLIOGRAPHY}%
+  \addcontentsline{toc}{chapter}{BIBLIOGRAPHY}%
+}
+
+
+% A convenience environment for the wide landscape figure/table pages mentioned in the notes.
+\newenvironment{SMULandscapePage}{\clearpage\begin{landscape}\thispagestyle{plain}}{\end{landscape}\clearpage}

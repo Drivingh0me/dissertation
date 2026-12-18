@@ -1,2 +1,2 @@
-# dissertation
-My PhD Dissertation in Chemstry (organic).
+# dissertation.
+This is my PhD dissertation in chemistry (organic).

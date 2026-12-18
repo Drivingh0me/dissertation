@@ -1,0 +1,43 @@
+\documentclass[12pt]{report}
+\usepackage{sty/smu_moody_thesis}
+\usepackage{tikz}
+\usepackage{booktabs}
+\graphicspath{{figures/}}
+
+\input{src/user_config.tex}
+
+\begin{document}
+\SMUFrontMatter
+\SMUTitlePage
+\SMUCopyrightPage
+
+\begin{SMUAcknowledgments}
+\input{src/acknowledgments.tex}
+\end{SMUAcknowledgments}
+
+\begin{SMUAbstract}
+\input{src/abstract.tex}
+\end{SMUAbstract}
+
+\SMUTableOfContents
+\SMUListOfFigures
+%\SMUListOfTables
+
+\SMUListOfSchemes
+\SMUListOfPublications
+\SMUListOfAcronymns
+
+\SMUDedication{\input{src/dedication.tex}}
+
+\SMUMainMatter
+\input{src/introduction.tex} % Introduction.
+\input{src/chapter1.tex} % Dioxetane Probes..
+\input{src/chapter2.tex} % Dark Photoswitches.
+\input{src/chapter3.tex} % Host-guest Chemiluminescence.
+% \input{src/chapter4.tex} % .
+\input{src/conclusions.tex} % Conclusions.
+\input{src/appendixA.tex} % Molecular wires.
+\input{src/appendixB.tex} % Spectra.
+\input{src/bibliography.tex}
+
+\end{document}
