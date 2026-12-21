@@ -4,6 +4,18 @@
 \usepackage{booktabs}
 \graphicspath{{figures/}}
 
+% Reference manager.
+\usepackage[backend=bibtex,
+	style=chem-acs,
+	articletitle=true,
+	chaptertitle=true
+]{biblatex}
+\defbibheading{numberedsec}
+
+% Load ALL bibs.
+\addbibresource{refs/ch1.bib}
+\addbibresource{refs/ch2.bib}
+
 \input{src/user_config.tex}
 
 \begin{document}
@@ -31,13 +43,13 @@
 
 \SMUMainMatter
 \input{src/introduction.tex} % Introduction.
-\input{src/chapter1.tex} % Dioxetane Probes..
-\input{src/chapter2.tex} % Dark Photoswitches.
-\input{src/chapter3.tex} % Host-guest Chemiluminescence.
-% \input{src/chapter4.tex} % .
+%\input{src/chapter1.tex}
+\input{src/chapter2.tex} % Diox.. probes.
+\input{src/chapter3.tex} % Dark phtoswitches.
+\input{src/chapter4.tex} % Host-guest chemiluminescnece.
 \input{src/conclusions.tex} % Conclusions.
 \input{src/appendixA.tex} % Molecular wires.
 \input{src/appendixB.tex} % Spectra.
-\input{src/bibliography.tex}
+%\input{src/bibliography.tex}
 
 \end{document}

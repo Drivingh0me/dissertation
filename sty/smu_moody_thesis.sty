@@ -263,15 +263,15 @@
 
 % Numbered chapter heading and TOC entry matching the Word template.
 % Use this instead of \chapter for main chapters. Example: \SMUChapter
-\newcommand{\SMUChapter}{%
+\newcommand{\SMUChapter}[1]{%
   \clearpage
   \refstepcounter{chapter}%
   \setcounter{section}{0}%
   \setcounter{figure}{0}%
   \setcounter{table}{0}%
   \phantomsection
-  \chapter*{CHAPTER \thechapter}%
-  \addcontentsline{toc}{chapter}{CHAPTER \thechapter}%
+  \chapter*{CHAPTER \thechapter : \MakeUppercase{#1}}%
+  \addcontentsline{toc}{chapter}{CHAPTER \thechapter : \MakeUppercase{#1}}%
 }
 \newcommand{\SMUAppendix}[1]{%
   \clearpage
