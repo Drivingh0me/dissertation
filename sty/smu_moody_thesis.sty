@@ -229,6 +229,27 @@
 \newfloat{scheme}{htbp}{los}
 \floatname{scheme}{Scheme}
 
+% Add list of publications.
+% \newcommand{\addpublication}[1]{%
+%   \addtocontents{lop}{\protect\par\protect\noindent #1\protect\par}%
+% }
+%
+% \newenvironment{publications}{%
+%   \clearpage
+%   \setlength{\parindent}{0pt}%
+%   \setlength{\parskip}{0.75\baselineskip}%
+% }{%
+%   \clearpage
+% }
+%
+% \renewcommand{\SMUListOfPublications}{%
+%   \clearpage
+%   \chapter*{LIST OF PUBLICATIONS}%
+%   \addcontentsline{toc}{chapter}{LIST OF PUBLICATIONS}%
+%   \@starttoc{lop}%
+%   \clearpage
+% }
+
 %------------------------------------------------------------------------------
 \newcommand{\SMUListOfSchemes}{% Schemes.
   \clearpage
@@ -238,13 +259,55 @@
   \clearpage
 }
 
-\newcommand{\SMUListOfPublications}{% Publications.
+\newcounter{pubcounter}
+\newenvironment{publications}{%
   \clearpage
   \chapter*{LIST OF PUBLICATIONS}%
   \addcontentsline{toc}{chapter}{LIST OF PUBLICATIONS}%
-  \@starttoc{lot}%
+  \setcounter{pubcounter}{0}%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{0.75\baselineskip}%
+}{%
   \clearpage
 }
+
+\newcommand{\pubitem}[1]{%
+  \refstepcounter{pubcounter}%
+  \par\noindent\textbf{\thepubcounter.}\quad #1\par
+}
+
+\newcommand{\SMUListOfPublications}{%
+  \begin{publications}
+    \input{src/publications.tex}
+  \end{publications}
+}
+
+% \newcommand{\listpublicationname}{LIST OF PUBLICATIONS}
+% \newlistof{pubentry}{lop}{\listpublicationname}
+% \setlength{\cftpubentryindent}{0pt}
+% \setlength{\cftpubentrynumwidth}{0.35in}
+%
+% \newenvironment{publications}{%
+%   \clearpage
+%   \setlength{\parindent}{0pt}%
+%   \setlength{\parskip}{0.75\baselineskip}%
+% }{%
+%   \clearpage
+% }
+%
+% \newcommand{\pubitem}[1]{%
+%   \refstepcounter{pubentry}%
+%   \addcontentsline{lop}{pubentry}{\protect\numberline{\thepubentry.}#1}%
+%   \par\noindent\textbf{\thepubentry.}\quad #1\par
+% }
+%
+% \newcommand{\SMUListOfPublications}{%
+%   \clearpage
+%   \chapter*{LIST OF PUBLICATIONS}%
+%   \addcontentsline{toc}{chapter}{LIST OF PUBLICATIONS}%
+%   \@starttoc{lop}%
+%   \clearpage
+% }
 
 \newcommand{\SMUListOfAcronymns}{% Acronymns
   \clearpage
